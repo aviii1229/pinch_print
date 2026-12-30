@@ -32,4 +32,3 @@ Free to use and modify. No external dependencies other than MediaPipe (loaded fr
 ## Dependencies and attribution
 - MediaPipe Hands: https://google.github.io/mediapipe/solutions/hands.html
 - Fonts: Fraunches, Manrope, Space Mono from Google Fonts.
-- Original implementation by Aditya‑hub28.
