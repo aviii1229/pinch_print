@@ -1,34 +1,37 @@
-# Pinch & Print – Gesture Photo Booth
+# FrameFlow — Gesture Camera Studio
 
-A **gesture‑only photo booth** web application that lets users capture images using hand gestures detected by MediaPipe. The app features:
+FrameFlow is a browser-based redesign of the earlier Pinch & Print photo booth. It changes the visual design, capture workflow, review experience and export system while keeping the idea of hands-free photography.
 
-- **Two‑hand pinch** to draw a live box around the area you want to capture.
-- **Hold‑steady detection** to lock the box.
-- **Pinch‑Click or fist** to trigger the shutter.
-- **Film‑style effects** (grayscale, contrast, grain, vignette).
-- **Puzzle overlay** – a 3×3 tile scramble that must be solved before the photo is saved to the strip.
-- **Customizable strip themes** (Retro, White, Wood, Noir).
-- **Downloadable photo strip** once three photos are captured.
+## Features
 
-## Demo
-Open `index.html` in a modern browser (Chrome/Edge) and allow camera access.
+- **Gesture capture:** pinch with both hands to place a crop, hold steady for 1.25 seconds, open a hand and make a fist to trigger the shutter.
+- **Hands-free review:** show one open palm for just over a second to add a shot, or hold one pinch to retake it.
+- **Manual capture:** choose a frame shape and use the Capture button or Space key. Imported local images can also be used without a webcam.
+- **Studio tools:** grid overlay, adjustable aspect ratio, four live effects, configurable delay and a capture preview.
+- **Collection:** keep up to four photographs, remove unwanted shots or download an individual shot.
+- **Collage output:** grid, vertical strip or landscape row, with optional title and background color. Export is available from the first photo.
+- **Privacy:** camera processing, local image import and image export take place in the browser. MediaPipe is fetched from a CDN for hand detection; no backend is required.
 
-## Project Structure
+## Run locally
+
+From this directory, run:
+
+```bash
+python -m http.server 8000
 ```
-├── index.html      # Main HTML file – includes inline CSS and JS
-├── style.css       # All styling extracted from the original page
-├── README.md       # This document
-```
 
-## Setup & Development
-1. Clone the repository (or just open the folder).
-2. Serve the files via a local web server (e.g., `npx -y http-server ./` or any static file server).
-3. Open the page in a browser and grant camera permissions.
+Open http://localhost:8000 in Chrome or Edge. Enable the camera only when ready. Browser camera access generally requires localhost or HTTPS. If the hand-tracking CDN is unavailable, manual mode and photo import still work.
 
+## Files
 
-## License
-Free to use and modify. No external dependencies other than MediaPipe (loaded from CDN).
+- `index.html` — semantic interface and controls
+- `style.css` — responsive studio design
+- `script.js` — gesture recognition, camera lifecycle, capture state, filters, and collage renderer
+- `tests.js` — Node tests of crop geometry, gesture measurements, and collage placement
+- `tests-ui.js` — mocked DOM smoke tests of manual capture, review, and collection controls
 
-## Dependencies and attribution
-- MediaPipe Hands: https://google.github.io/mediapipe/solutions/hands.html
-- Fonts: Fraunches, Manrope, Space Mono from Google Fonts.
+Run `node tests.js` and `node tests-ui.js` from this directory. The mocked tests do not replace physical-camera or browser layout testing.
+
+## Project history and dependencies
+
+This is a substantial redesign of the earlier Pinch & Print implementation, credited in the original repository README to **Aditya-hub28**. The prior version remains in Git history. The redesign uses MediaPipe Hands ([documentation](https://google.github.io/mediapipe/solutions/hands.html)) and the browser Canvas and MediaDevices APIs. No external font or image assets are required.
