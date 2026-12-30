@@ -26,15 +26,10 @@ Open `index.html` in a modern browser (Chrome/Edge) and allow camera access.
 3. Open the page in a browser and grant camera permissions.
 
 
-## Generated Photo Strips
-<img width="320" height="711" alt="pinch-and-print-strip (2)" src="https://github.com/user-attachments/assets/8d2ab255-1a39-44cb-b0c2-99e86649edd6" />
-
-
 ## License
 Free to use and modify. No external dependencies other than MediaPipe (loaded from CDN).
 
-## Credits
+## Dependencies and attribution
 - MediaPipe Hands: https://google.github.io/mediapipe/solutions/hands.html
 - Fonts: Fraunches, Manrope, Space Mono from Google Fonts.
 - Original implementation by Aditya‑hub28.
-```
